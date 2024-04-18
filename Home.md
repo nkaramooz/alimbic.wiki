@@ -24,8 +24,16 @@ The first element of the tuple is the original word and the second element refer
 
 When analyzing the entirety of a pubmed abstract, the data for each abstract extracted in the pubmed_processor.py is fed to the snomed_annotator, and if _Congestive Heart Failure_ had appeared anywhere in the abstract, then any occurrence of _CHF_ would be attributed to the same concept.
 
-# Technical Approach: Machine Learning
+While using this approach is still likely to fail to annotate some concepts in an abstract, it does produce a fairly clean dataset for training purposes.
 
+# Technical Approach: Machine Learning
+To build the table of contents, the knowledge graph would allow me to pull out all drugs in the search results of a query, but it would presumptuous to assume that all drugs in the search results are a treatment for the condition searched. In many cases, a drug can cause a condition and it wouldn't be particularly helpful to have these things all mixed. So, it was important to try and build a model that tried to differentiate the relationship between an intervention and a condition in a sentence (I did not get so far as to try to apply this over an entire abstract). 
+
+Since the previous step gave a very clean dataset of concepts at the sentence level for every abstract, it was easy to write rules that said, for example, "All sentences with aspirin co-occurring with heart attack can be interpreted as a treatment relationship." Aspirin isn't known to cause heart attacks so this is a safe rule. Similarly, you can write a rule that says "All sentences where amiodarone co-occurs with cirrhosis can be interpreted as NOT a treatment relationship" since amiodarone isn't used to treat cirrhosis but rather can cause it. 
+
+A few hundred of these rules coupled with a couple million abstracts gave me about 100k sentences total to use across training, validation, and testing. For this dataset, tokens in a sentence were first mapped to their concept if one existed before being converted to an index. So for example, taking the phrase "impact of sacubitril valsartan" would first be converted to "impact of _215856_".
+
+I started the project in 2017 before I learned about transformers, so the machine learning approach used was to stack LSTM layers. The precision and recall of the model was largely ~80 though I need to dig up the exact numbers. 
 
 # Knowledge Graph
 ***
