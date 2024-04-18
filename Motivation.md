@@ -1,4 +1,3 @@
-# Motivation
 Searching Pubmed to learn about a topic in medicine often left me sifting through dozens or hundreds of pages of search results. This project, started in 2017, came from a desire to have a table of contents customized to your individual search. The table of contents was broken out into common questions one would want to answer such as:
 * _What interventions have been tried for this condition?_
 * _What diagnostic tests are used to evaluate this condition?_
