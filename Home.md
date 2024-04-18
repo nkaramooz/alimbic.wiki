@@ -16,8 +16,10 @@ The snomed_annotator.py file has the functions needed to annotate an abstract or
 _This is a test article for a hypothetical randomized control trial (RCT) on the impact of sacubitril-valsartan on CHF._
 
 Yields the following output:
+
 `[('this', 0), ('is', 0), ('a', 0), ('test', 0), ('article', 0), ('for', 0), ('a', 0), ('hypothetical', 0), ('randomize', '887729'), ('control', '887729'), ('trial', '887729'), ('RCT', '887729'), ('on', 0), ('the', 0), ('impact', 0), ('of', 0), ('sacubitril', '215856'), ('valsartan', '215856'), ('on', 0), ('CHF', 0)]
 `
+
 The first element of the tuple is the original word and the second element refers to the concept ID that the annotator assigned to the token. If no concept was found to match the token, then the dummy value of 0 is used. From this test example, we can see that the acronym _RCT_ was correctly assigned to the same concept ID as _randomized control trial_, but that _CHF_ was not annotated to the concept since in this example, there was no supporting data to infer the appropriate interpretation.
 
 When analyzing the entirety of a pubmed abstract, the data for each abstract extracted in the pubmed_processor.py is fed to the snomed_annotator, and if _Congestive Heart Failure_ had appeared anywhere in the abstract, then any occurrence of _CHF_ would be attributed to the same concept.
