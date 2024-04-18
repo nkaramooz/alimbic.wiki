@@ -5,3 +5,10 @@ Searching Pubmed to learn about a topic in medicine often left me sifting throug
 * _What are some causes of this condition?_
 
 Over time, I also included what a reference to any clinical calculators on MDCalc that are associated with your search. While, I shut down the public website in 2022, I personally found this resource useful, particularly during the COVID-19 pandemic, when there were interventions I never would have guessed being researched in the literature.
+
+
+# Technical Approach: Abstract Annotation
+
+# Technical Approach: Machine Learning
+
+# Knowledge Graph Management
