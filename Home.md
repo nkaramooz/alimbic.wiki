@@ -31,9 +31,14 @@ To build the table of contents, the knowledge graph would allow me to pull out a
 
 Since the previous step gave a very clean dataset of concepts at the sentence level for every abstract, it was easy to write rules that said, for example, "All sentences with aspirin co-occurring with heart attack can be interpreted as a treatment relationship." Aspirin isn't known to cause heart attacks so this is a safe rule. Similarly, you can write a rule that says "All sentences where amiodarone co-occurs with cirrhosis can be interpreted as NOT a treatment relationship" since amiodarone isn't used to treat cirrhosis but rather can cause it. 
 
-A few hundred of these rules coupled with a couple million abstracts gave me about 100k sentences total to use across training, validation, and testing. For this dataset, tokens in a sentence were first mapped to their concept if one existed before being converted to an index. So for example, taking the phrase "impact of sacubitril valsartan" would first be converted to "impact of _215856_".
+A few hundred of these rules coupled with a couple million abstracts gave me about 100k sentences total to use across training, validation, and testing. For this dataset, tokens in a sentence were first mapped to their concept if one existed before being converted to an index. So for example, taking the phrase "impact of sacubitril valsartan" would first be converted to "impact of _215856_". These concept sentences were then used to generate the top 50k tokens used for training.
 
-I started the project in 2017 before I learned about transformers, so the machine learning approach used was to stack LSTM layers. The precision and recall of the model was largely ~80 though I need to dig up the exact numbers. 
+I started the project in 2017 before I learned about transformers, so the machine learning approach I used was to stack LSTM layers. The precision and recall of the model was largely ~80 though I need to dig up the exact numbers. 
 
 # Knowledge Graph
-***
+The knowledge graph I started with was SNOMED which can you get in the US through a UMLS license. I like SNOMED because it's a directed acyclic graph that captures a richness that some other ontologies don't. The UMLS ontology would be another option though as a Frankenstein ontology it feels a little less cohesive to me.
+
+Over the years, I've made both manual and programmatic edits/additions to the graph to augment how well the snomed_annotator works. At this point, there's enough well annotated data that it would make sense to move away from the rules based approach and leverage a transformer model to annotate these concepts. 
+
+# Future directions
+While the project is largely on pause save for cleaning up the codebase, I do think exploring the interaction of LLMs and knowledge graphs would be useful, particularly as it pertains in the healthcare space. Ensuring that the response from an LLM does not violate the relationships in a vetted knowledge graph could be an approach to addressing hallucination. (I also think this more closely mirrors how humans think and communicate). 
