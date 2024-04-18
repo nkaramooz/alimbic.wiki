@@ -1,1 +1,1 @@
-Welcome to the laso wiki!
+Welcome to the Alimbic wiki!
