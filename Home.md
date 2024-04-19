@@ -6,7 +6,7 @@ Searching Pubmed to learn about a topic in medicine often left me sifting throug
 
 Over time, I also included references to clinical calculators on MDCalc that are associated with a search. While, I shut down the public website in 2022, I personally found this resource useful, particularly during the COVID-19 pandemic, when there were interventions I never would have guessed being researched in the literature. For the initial version, the intervention candidates section of the table of contents was generated using a machine learning model I trained (for details see below).
 
-![image](https://github.com/nkaramooz/alimbic/assets/6277648/78f5f3a6-2f46-4c7a-bb65-dff91d64556a)
+<img width="1056" alt="image" src="https://github.com/nkaramooz/alimbic/assets/6277648/537ebdca-7059-45a0-9852-f3bbc3916108">
 
 # Technical Approach: Abstract Annotation
 While there are vector search options that can be leveraged to return better search results, I wanted to try an alternate approach where abstracts were annotated with concepts from a knowledge directly. This rules based approach for annotation worked fairly well since medical abstracts use language that is more predictable than a user a query. In addition, any acronyms used in an abstract are often fully spelled out at some other point in the abstract, which means you can fairly confidently attribute the acronym to the appropriate concept.
