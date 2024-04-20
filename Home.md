@@ -11,7 +11,7 @@ Over time, I also included references to clinical calculators on MDCalc that are
 # Technical Approach: Abstract Annotation
 While there are vector search options that can be leveraged to return better search results, I wanted to try an alternate approach where abstracts were annotated with concepts from a knowledge directly. This rules based approach for annotation worked fairly well since medical abstracts use language that is more predictable than a user a query. In addition, any acronyms used in an abstract are often fully spelled out at some other point in the abstract, which means you can fairly confidently attribute the acronym to the appropriate concept.
 
-The snomed_annotator.py file has the functions needed to annotate an abstract or query in this way. As an example, the input sentence:
+The [snomed_annotator.py](https://github.com/nkaramooz/alimbic/blob/master/snomed_annotator/snomed_annotator.py) file has the functions needed to annotate an abstract or query in this way. As an example, the input sentence:
 
 _This is a test article for a hypothetical randomized control trial (RCT) on the impact of sacubitril-valsartan on CHF._
 
