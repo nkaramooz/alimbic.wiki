@@ -22,7 +22,7 @@ Yields the following output:
 
 The first element of the tuple is the original word and the second element refers to the concept ID that the annotator assigned to the token. If no concept was found to match the token, then the dummy value of 0 is used. From this test example, we can see that the acronym _RCT_ was correctly assigned to the same concept ID as _randomized control trial_, but that _CHF_ was not annotated to the concept since in this example, there was no supporting data to infer the appropriate interpretation.
 
-When analyzing the entirety of a pubmed abstract, the data for each abstract extracted in the pubmed_processor.py is fed to the snomed_annotator, and if _Congestive Heart Failure_ had appeared anywhere in the abstract, then any occurrence of _CHF_ would be attributed to the same concept.
+When analyzing the entirety of a pubmed abstract, the data for each abstract extracted in the [pubmed_processor.py](https://github.com/nkaramooz/alimbic/blob/master/pubmed_processor/pubmed_processor.py) is fed to the snomed_annotator, and if _Congestive Heart Failure_ had appeared anywhere in the abstract, then any occurrence of _CHF_ would be attributed to the same concept.
 
 While using this approach is still likely to fail to annotate some concepts in an abstract, it does produce a fairly clean dataset for training purposes.
 
